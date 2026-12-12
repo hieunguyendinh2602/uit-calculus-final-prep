@@ -16,6 +16,24 @@ export const MOCK_EXAMS: MockExam[] = [
         moduleId: 'm2-double',
         statement:
           'a) (1.25đ) Đổi thứ tự lấy tích phân:\n$$I = \\int_0^1 dx \\int_0^{2x^2} f(x;y)\\,dy + \\int_1^3 dx \\int_0^{3-x} f(x;y)\\,dy$$\nb) (1.25đ) Tính tích phân $J = \\iint_R \\frac{dx\\,dy}{1 + x^2 + y^2}$ với $R = \\{(x,y): x \\ge 0,\\; y \\ge 0,\\; x^2 + y^2 \\le 3\\}$.',
+        checkpoints: [
+          {
+            id: 'm1-q1-cp1',
+            label: 'Ý a: Cận trên của biến $y$ sau khi đổi thứ tự là?',
+            placeholder: 'vd: 2',
+            expectedValue: 2,
+            expectedDisplay: '$2$',
+            hint: 'Hai đường $y = 2x^2$ và $y = 3 - x$ cắt nhau tại $x = 1, y = 2$.',
+          },
+          {
+            id: 'm1-q1-cp2',
+            label: 'Ý b: Giá trị cuối cùng của $J$ là?',
+            placeholder: 'vd: pi*ln(2)/2',
+            expectedValue: (Math.PI * Math.log(2)) / 2,
+            expectedDisplay: '$\\frac{\\pi\\ln 2}{2}$',
+            hint: 'Góc $\\phi \\in [0, \\pi/2]$, tích phân $\\int_0^{\\sqrt{3}} \\frac{r}{1+r^2}dr = \\frac{1}{2}\\ln 4 = \\ln 2$.',
+          },
+        ],
         rubric: [
           { id: 'm1-q1-r1', label: '1a. Phác thảo đúng miền R và xác định giao điểm (1,2)', points: 0.5, moduleId: 'm2-double' },
           { id: 'm1-q1-r2', label: '1a. Đổi cận đúng thành 1 tích phân từ y=0..2, x=√(y/2)..(3-y)', points: 0.75, moduleId: 'm2-double' },
@@ -42,6 +60,16 @@ export const MOCK_EXAMS: MockExam[] = [
         moduleId: 'm3-triple',
         statement:
           'Tính tích phân $K = \\iiint_V z\\,dx\\,dy\\,dz$ với $V$ là miền giới hạn bởi hai mặt paraboloid $z = x^2 + y^2$ và $z = 2 - x^2 - y^2$.',
+        checkpoints: [
+          {
+            id: 'm1-q2-cp1',
+            label: 'Giá trị của $K$ bằng bao nhiêu?',
+            placeholder: 'vd: pi',
+            expectedValue: Math.PI,
+            expectedDisplay: '$\\pi$',
+            hint: 'Giao tuyến là $x^2+y^2 = 1$, đổi sang tọa độ trụ với $r \\in [0,1]$, $z \\in [r^2, 2-r^2]$.',
+          },
+        ],
         rubric: [
           { id: 'm1-q2-r1', label: 'Tìm giao tuyến hai paraboloid: x² + y² = 1 (hình chiếu D là hình tròn R=1)', points: 0.5, moduleId: 'm3-triple' },
           { id: 'm1-q2-r2', label: 'Thiết lập đúng tích phân lặp với cận z từ x²+y² đến 2-(x²+y²)', points: 0.5, moduleId: 'm3-triple' },
@@ -96,6 +124,24 @@ export const MOCK_EXAMS: MockExam[] = [
         moduleId: 'm5-opt',
         statement:
           'a) (1.5đ) Giải bài toán tối ưu bằng điều kiện KKT:\n$$\\min f(x_1, x_2) = x_1^2 + x_2^2 - 4x_1 - 2x_2 \\quad \\text{với điều kiện: } x_1 + x_2 \\le 4,\\; x_1 \\ge 0,\\; x_2 \\ge 0.$$\nb) (1.0đ) Thực hiện 1 bước đầu tiên ($x_1$) của thuật toán Gradient Descent theo kỹ thuật Backtracking Line Search cho hàm $h(x_1, x_2) = (x_1 - 1)^4 + (x_2 - 2)^2$, xuất phát từ $x_0 = (0, 0)$ với $\\rho = 0.5,\\; c = 10^{-2}$.',
+        checkpoints: [
+          {
+            id: 'm1-q4-cp1',
+            label: 'Ý a: Giá trị cực tiểu $\\min f$ là?',
+            placeholder: 'vd: -5',
+            expectedValue: -5,
+            expectedDisplay: '$-5$',
+            hint: 'Thử $\\alpha_1 = \\alpha_2 = \\alpha_3 = 0$ tìm được $x^* = (2, 1)$ nằm trong miền chấp nhận.',
+          },
+          {
+            id: 'm1-q4-cp2',
+            label: 'Ý b: Kích thước bước $t_0$ được chọn sau Backtracking là?',
+            placeholder: 'vd: 0.5',
+            expectedValue: 0.5,
+            expectedDisplay: '$0.5$',
+            hint: 'Tại $t=1$ thì $h(4,4)=85$ không thỏa; giảm $t = \\rho \\cdot 1 = 0.5$ thì $h(2,2) = 1 \\le 4.84$.',
+          },
+        ],
         rubric: [
           { id: 'm1-q4-r1', label: '4a. Chứng minh bài toán tối ưu lồi (Hessian 2I_2 ≻ 0 và các ràng buộc affine)', points: 0.5, moduleId: 'm5-opt' },
           { id: 'm1-q4-r2', label: '4a. Lập đúng hàm Lagrange L(x, α) và viết đủ 4 nhóm điều kiện KKT', points: 0.5, moduleId: 'm5-opt' },
@@ -157,6 +203,24 @@ export const MOCK_EXAMS: MockExam[] = [
         moduleId: 'm3-triple',
         statement:
           'Tính thể tích của khối vật thể $V$ giới hạn bởi:\n$$\\begin{cases} x^2 + y^2 \\le \\frac{z^2}{3}, \\quad z \\ge 0 \\\\ x^2 + y^2 + z^2 \\le 4 \\end{cases}$$',
+        checkpoints: [
+          {
+            id: 'm2-q2-cp1',
+            label: 'Góc cực đại $\\theta_{\\max}$ trong tọa độ cầu bằng?',
+            placeholder: 'vd: pi/6',
+            expectedValue: Math.PI / 6,
+            expectedDisplay: '$\\frac{\\pi}{6}$',
+            hint: 'Thay $x^2+y^2 = \\rho^2\\sin^2\\theta$ và $z = \\rho\\cos\\theta$ vào $x^2+y^2 \\le z^2/3$ để rút ra $\\tan\\theta \\le 1/\\sqrt{3}$.',
+          },
+          {
+            id: 'm2-q2-cp2',
+            label: 'Thể tích $V$ của khối vật thể là?',
+            placeholder: 'vd: 8*pi*(2-sqrt(3))/3',
+            expectedValue: (8 * Math.PI * (2 - Math.sqrt(3))) / 3,
+            expectedDisplay: '$\\frac{8\\pi(2-\\sqrt{3})}{3}$',
+            hint: '$\\int_0^{2\\pi} d\\phi \\int_0^{\\pi/6} \\sin\\theta\\,d\\theta \\int_0^2 \\rho^2\\,d\\rho$.',
+          },
+        ],
         rubric: [
           { id: 'm2-q2-r1', label: 'Đổi tọa độ cầu đúng và ghi đủ |J| = ρ² sin θ', points: 0.75, moduleId: 'm3-triple' },
           { id: 'm2-q2-r2', label: 'Xác định đúng cận: 0≤ρ≤2, 0≤θ≤π/6, 0≤φ≤2π', points: 0.75, moduleId: 'm3-triple' },
@@ -203,6 +267,16 @@ export const MOCK_EXAMS: MockExam[] = [
         moduleId: 'm5-opt',
         statement:
           'a) (2.0đ) Giải bài toán tối ưu trong $\\mathbb{R}^3$ (`OP_nopause.pdf` Ví dụ 4.16):\n$$\\min f(x) = 2x_1^2 + x_2^2 + x_3^2 - 2x_1 - 2x_2 x_3 \\quad \\text{với điều kiện: } 2x_1 + x_2 + x_3 = 2,\\; x_2 \\le 1,\\; x_3 \\ge 0.$$\nb) (1.0đ) Chứng minh $h(x_1, x_2) = x_1^2 + 4x_2^2 - 2x_1x_2 + 2x_1 - 8x_2$ là hàm lồi chặt và tìm điểm cực tiểu toàn cục của $h$.',
+        checkpoints: [
+          {
+            id: 'm2-q4-cp1',
+            label: 'Ý a: Giá trị tối ưu $\\min f(x)$ là?',
+            placeholder: 'vd: -0.5',
+            expectedValue: -0.5,
+            expectedDisplay: '$-\\frac{1}{2}$',
+            hint: 'Với $\\alpha_1 = \\alpha_2 = 0$ tìm được $x^* = (1/2, 1/2, 1/2)$.',
+          },
+        ],
         rubric: [
           { id: 'm2-q4-r1', label: '4a. Lập Hessian H_f chứng minh f lồi (nửa XĐD) & ràng buộc affine', points: 0.5, moduleId: 'm5-opt' },
           { id: 'm2-q4-r2', label: '4a. Viết đúng L(x,α,β) và hệ KKT đầy đủ', points: 0.5, moduleId: 'm5-opt' },
@@ -219,6 +293,354 @@ export const MOCK_EXAMS: MockExam[] = [
         beginnerSolution: [
           '**Ý a:** Cộng phương trình thứ 2 và thứ 3 của hệ KKT lại sẽ thấy $x_2, x_3$ triệt tiêu nhau ngay thành $\\alpha_1 - \\alpha_2 + 2\\beta_1 = 0$, cực kỳ dễ giải 4 trường hợp!',
           '**Ý b:** Áp dụng Định lý 4.6 (`OP_nopause.pdf` tr. 41): với hàm lồi khả vi trên $\\mathbb{R}^n$, chỉ cần giải $\\nabla h = 0$ là ra ngay điểm cực tiểu toàn cục duy nhất!',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'mock-3',
+    title: 'Đề thi thử số 3 — Chinh phục điểm 9–10 (Phân hóa cao)',
+    subtitle: 'Tập trung các bẫy lấy điểm 9–10: hình tròn lệch tâm, tọa độ cầu nón-cầu, cộng hưởng Cauchy & KKT có ràng buộc kích hoạt.',
+    durationMinutes: 90,
+    totalPoints: 10,
+    questions: [
+      {
+        id: 'm3-q1',
+        numberLabel: 'Câu 1',
+        title: 'Tích phân kép tròn lệch tâm & Cực trị tự do',
+        points: 2.5,
+        moduleId: 'm2-double',
+        statement:
+          'a) (1.25đ) Tính $I = \\iint_R \\sqrt{x^2 + y^2}\\,dx\\,dy$ với $R = \\{(x,y): x^2 + y^2 \\le 2x,\\; y \\ge 0\\}$.\nb) (1.25đ) Tìm cực trị tự do của hàm $z = x^3 + y^3 - 3xy$.',
+        checkpoints: [
+          {
+            id: 'm3-q1-cp1',
+            label: 'Ý a: Cận trên của góc $\\phi$ trong tọa độ cực là?',
+            placeholder: 'vd: pi/2',
+            expectedValue: Math.PI / 2,
+            expectedDisplay: '$\\frac{\\pi}{2}$',
+            hint: 'Do $r \\le 2\\cos\\phi$ đòi hỏi $\\cos\\phi \\ge 0$ và $y \\ge 0$ nên $\\phi \\in [0, \\pi/2]$.',
+          },
+          {
+            id: 'm3-q1-cp2',
+            label: 'Ý a: Giá trị tích phân $I$ là?',
+            placeholder: 'vd: 16/9',
+            expectedValue: 16 / 9,
+            expectedDisplay: '$\\frac{16}{9}$',
+            hint: '$\\int_0^{\\pi/2} \\frac{8}{3}\\cos^3\\phi\\,d\\phi$, đặt $u = \\sin\\phi$.',
+          },
+          {
+            id: 'm3-q1-cp3',
+            label: 'Ý b: Giá trị cực tiểu địa phương $z_{\\text{CT}}$ là?',
+            placeholder: 'vd: -1',
+            expectedValue: -1,
+            expectedDisplay: '$-1$',
+            hint: 'Giải $3x^2-3y=0,\\; 3y^2-3x=0$ được $(0,0)$ và $(1,1)$, kiểm tra $\\Delta = rt - s^2$.',
+          },
+        ],
+        rubric: [
+          { id: 'm3-q1-r1', label: '1a. Đổi tọa độ cực đúng cận 0≤φ≤π/2, 0≤r≤2cosφ và Jacobian r', points: 0.75, moduleId: 'm2-double' },
+          { id: 'm3-q1-r2', label: '1a. Tính đúng tích phân cos³φ ra I = 16/9', points: 0.5, moduleId: 'm2-double' },
+          { id: 'm3-q1-r3', label: '1b. Tìm đúng 2 điểm dừng (0,0) và (1,1)', points: 0.5, moduleId: 'm1-multivar' },
+          { id: 'm3-q1-r4', label: '1b. Tính đúng Δ=rt-s² kết luận (0,0) không cực trị và (1,1) cực tiểu z=-1', points: 0.75, moduleId: 'm1-multivar' },
+        ],
+        examSolution: [
+          'a) Đặt $x = r\\cos\\phi,\\; y = r\\sin\\phi$ ($|J|=r$). Đường tròn $x^2+y^2 \\le 2x \\iff r \\le 2\\cos\\phi$ ($\\cos\\phi \\ge 0$) và $y \\ge 0 \\implies 0 \\le \\phi \\le \\frac{\\pi}{2}$.',
+          '$$I = \\int_0^{\\pi/2} d\\phi \\int_0^{2\\cos\\phi} r^2\\,dr = \\frac{8}{3}\\int_0^{\\pi/2} \\cos^3\\phi\\,d\\phi = \\frac{8}{3}\\int_0^1 (1-u^2)\\,du = \\frac{8}{3}\\cdot\\frac{2}{3} = \\frac{16}{9}.$$',
+          'b) $p = 3x^2-3y = 0,\\; q = 3y^2-3x = 0 \\implies x^4-x=0 \\implies M_1(0,0),\\; M_2(1,1)$.',
+          'Ta có $r = 6x,\\; s = -3,\\; t = 6y$. Tại $M_1(0,0)$: $\\Delta = -9 < 0$ (không phải cực trị). Tại $M_2(1,1)$: $\\Delta = 36-9 = 27 > 0,\\; r = 6 > 0 \\implies z_{\\text{CT}}(1,1) = -1$.',
+        ],
+        beginnerSolution: [
+          '**Ý a:** Miền $R$ là nửa trên hình tròn tâm $(1,0)$ bán kính $1$, toàn bộ nằm ở góc phần tư I nên $\\phi$ chỉ chạy từ $0$ đến $\\pi/2$ (rất hay bị nhầm thành $\\pi$!). Khi tính $\\int \\cos^3\\phi\\,d\\phi$, tách $\\cos^3\\phi = (1-\\sin^2\\phi)\\cos\\phi$ rồi đặt $u=\\sin\\phi$.',
+          '**Ý b:** Luôn dùng ký hiệu $p, q, r, s, t$ và $\\Delta = rt - s^2$ theo slide TS. Phùng Minh Đức để ăn trọn điểm trình bày.',
+        ],
+        casioTip: 'Với ý a, bấm $\\frac{8}{3} \\int_0^{\\pi/2} (\\cos X)^3 dX$ (chế độ Radian) ra $1.7777777... = 16/9$.',
+      },
+      {
+        id: 'm3-q2',
+        numberLabel: 'Câu 2',
+        title: 'Tích phân bội ba trong Tọa độ cầu (Mặt cầu & Mặt nón)',
+        points: 2.5,
+        moduleId: 'm3-triple',
+        statement:
+          'Tính $K = \\iiint_V (x^2 + y^2 + z^2)\\,dx\\,dy\\,dz$, với $V$ là miền nằm trong hình cầu $x^2 + y^2 + z^2 \\le 4$ và ở phía trên mặt nón $z = \\sqrt{x^2 + y^2}$.',
+        checkpoints: [
+          {
+            id: 'm3-q2-cp1',
+            label: 'Cận trên của góc $\\theta$ (góc đo từ $+Oz$) là?',
+            placeholder: 'vd: pi/4',
+            expectedValue: Math.PI / 4,
+            expectedDisplay: '$\\frac{\\pi}{4}$',
+            hint: 'Thay $z = \\rho\\cos\\theta$ và $\\sqrt{x^2+y^2} = \\rho\\sin\\theta$ vào $z \\ge \\sqrt{x^2+y^2}$.',
+          },
+          {
+            id: 'm3-q2-cp2',
+            label: 'Giá trị tích phân $K$ là?',
+            placeholder: 'vd: 32*pi*(2-sqrt(2))/5',
+            expectedValue: (32 * Math.PI * (2 - Math.sqrt(2))) / 5,
+            expectedDisplay: '$\\frac{32\\pi(2-\\sqrt{2})}{5}$',
+            hint: 'Hàm dưới dấu tích phân thành $\\rho^2 \\cdot \\rho^2\\sin\\theta = \\rho^4\\sin\\theta$.',
+          },
+        ],
+        rubric: [
+          { id: 'm3-q2-r1', label: 'Đổi tọa độ cầu đúng và ghi đủ |J| = ρ² sin θ', points: 0.75, moduleId: 'm3-triple' },
+          { id: 'm3-q2-r2', label: 'Xác định đúng cận: 0≤φ≤2π, 0≤θ≤π/4, 0≤ρ≤2', points: 0.75, moduleId: 'm3-triple' },
+          { id: 'm3-q2-r3', label: 'Tách tích phân thành ρ⁴ sinθ và tính đúng 32π(2-√2)/5', points: 1.0, moduleId: 'm3-triple' },
+        ],
+        examSolution: [
+          'Đặt tọa độ cầu $x = \\rho\\sin\\theta\\cos\\phi,\\; y = \\rho\\sin\\theta\\sin\\phi,\\; z = \\rho\\cos\\theta$ ($|J| = \\rho^2\\sin\\theta$).',
+          'Do mặt nón $z \\ge \\sqrt{x^2+y^2} \\implies \\cos\\theta \\ge \\sin\\theta \\implies 0 \\le \\theta \\le \\frac{\\pi}{4}$. Hình cầu cho $0 \\le \\rho \\le 2$, đối xứng tròn quanh $Oz$ cho $0 \\le \\phi \\le 2\\pi$.',
+          '$$K = \\int_0^{2\\pi} d\\phi \\int_0^{\\pi/4} \\sin\\theta\\,d\\theta \\int_0^2 \\rho^4\\,d\\rho = 2\\pi \\cdot \\left[-\\cos\\theta\\right]_0^{\\pi/4} \\cdot \\left.\\frac{\\rho^5}{5}\\right|_0^2 = 2\\pi\\left(1 - \\frac{\\sqrt{2}}{2}\\right)\\frac{32}{5} = \\frac{32\\pi(2 - \\sqrt{2})}{5}.$$',
+        ],
+        beginnerSolution: [
+          'Lưu ý cực dễ nhầm: tích phân ban đầu đã có sẵn $(x^2+y^2+z^2) = \\rho^2$, nhân thêm Jacobian $\\rho^2\\sin\\theta$ sẽ thành $\\rho^4\\sin\\theta$ chứ không phải $\\rho^2\\sin\\theta$!',
+        ],
+        casioTip: 'Kiểm tra số thập phân: $\\frac{32\\pi(2-\\sqrt{2})}{5} \\approx 11.782468$.',
+      },
+      {
+        id: 'm3-q3',
+        numberLabel: 'Câu 3',
+        title: 'PTVP Bernoulli & Bài toán Cauchy cộng hưởng lượng giác',
+        points: 2.5,
+        moduleId: 'm4-ode',
+        statement:
+          'Giải các phương trình vi phân sau:\na) (1.25đ) $y\' + \\frac{1}{x}y = x y^2$ ($x > 0$)\nb) (1.25đ) $y\'\' + y = 2\\cos x$, thỏa $y(0) = 1,\\; y\'(0) = 0$.',
+        checkpoints: [
+          {
+            id: 'm3-q3-cp1',
+            label: 'Ý b: Tính giá trị nghiệm $y\\left(\\frac{\\pi}{2}\\right)$ là?',
+            placeholder: 'vd: pi/2',
+            expectedValue: Math.PI / 2,
+            expectedDisplay: '$\\frac{\\pi}{2}$',
+            hint: 'Tìm $y(x) = \\cos x + x\\sin x$ rồi thay $x = \\pi/2$.',
+          },
+        ],
+        rubric: [
+          { id: 'm3-q3-r1', label: '3a. Xét riêng y ≡ 0, đặt z = y^{-1} đưa về z\' - (1/x)z = -x', points: 0.75, moduleId: 'm4-ode' },
+          { id: 'm3-q3-r2', label: '3a. Giải đúng nghiệm y = 1/(Cx - x²) (và y ≡ 0)', points: 0.5, moduleId: 'm4-ode' },
+          { id: 'm3-q3-r3', label: '3b. Tìm đúng Y_1 = C_1 cos x + C_2 sin x và dạng cộng hưởng Y_2 = x(A cos x + B sin x)', points: 0.75, moduleId: 'm4-ode' },
+          { id: 'm3-q3-r4', label: '3b. Tìm đúng A=0, B=1, C_1=1, C_2=0 → y = cos x + x sin x', points: 0.5, moduleId: 'm4-ode' },
+        ],
+        examSolution: [
+          'a) Nhận xét $y \\equiv 0$ là một nghiệm. Với $y \\neq 0$, chia cho $y^2$ và đặt $z = y^{-1} \\implies z\' = -y^{-2}y\'$. Phương trình trở thành $z\' - \\frac{1}{x}z = -x$.',
+          '$P(x) = -\\ln x \\implies e^{P(x)} = \\frac{1}{x}$, $Q(x) = \\int (-x)\\cdot\\frac{1}{x}\\,dx = -x \\implies z = (C - x)x \\implies y = \\frac{1}{Cx - x^2}$.',
+          'b) PT đặc trưng: $k^2 + 1 = 0 \\iff k = \\pm i \\implies Y_1 = C_1\\cos x + C_2\\sin x$.',
+          'Vì $\\alpha \\pm i\\beta = \\pm i$ trùng nghiệm PT đặc trưng nên đặt $Y_2 = x(A\\cos x + B\\sin x)$. Thế vào PT được $-2A\\sin x + 2B\\cos x = 2\\cos x \\implies A = 0,\\; B = 1$.',
+          'Vậy $y = C_1\\cos x + C_2\\sin x + x\\sin x$. Từ $y(0) = 1 \\implies C_1 = 1$; $y\'(0) = C_2 = 0 \\implies y = \\cos x + x\\sin x$.',
+        ],
+        beginnerSolution: [
+          '**Ý a:** Đừng quên câu *"Nhận xét $y \\equiv 0$ là nghiệm"* ngay đầu bài trước khi chia cho $y^2$ để không bị trừ $0.25$đ.',
+          '**Ý b:** Vế phải là $2\\cos x$ ứng với $\\alpha = 0, \\beta = 1$ tạo số phức $0 \\pm i$ trùng với nghiệm $\\pm i$ của PT đặc trưng $\\implies$ bắt buộc nhân thêm $x$ vào cụm $(A\\cos x + B\\sin x)$!',
+        ],
+      },
+      {
+        id: 'm3-q4',
+        numberLabel: 'Câu 4',
+        title: 'Bài toán tối ưu KKT có ràng buộc kích hoạt',
+        points: 2.5,
+        moduleId: 'm5-opt',
+        statement:
+          'Giải bài toán tối ưu sau bằng điều kiện KKT:\n$$\\min f(x_1, x_2) = (x_1 - 3)^2 + (x_2 - 2)^2 \\quad \\text{với điều kiện: } x_1 + x_2 \\le 3,\\; x_1 \\ge 0,\\; x_2 \\ge 0.$$',
+        checkpoints: [
+          {
+            id: 'm3-q4-cp1',
+            label: 'Nhân tử Lagrange $\\alpha_1$ ứng với ràng buộc $x_1+x_2 \\le 3$ là?',
+            placeholder: 'vd: 2',
+            expectedValue: 2,
+            expectedDisplay: '$2$',
+            hint: 'Điểm cực tiểu tự do $(3,2)$ nằm ngoài miền ràng buộc $\\implies$ ràng buộc $x_1+x_2=3$ bị kích hoạt ($\\alpha_1 > 0$).',
+          },
+          {
+            id: 'm3-q4-cp2',
+            label: 'Giá trị tối ưu $\\min f$ là?',
+            placeholder: 'vd: 2',
+            expectedValue: 2,
+            expectedDisplay: '$2$',
+            hint: 'Tìm $x^* = (2, 1)$ rồi thay vào $(x_1-3)^2 + (x_2-2)^2$.',
+          },
+        ],
+        rubric: [
+          { id: 'm3-q4-r1', label: 'Chứng minh f lồi chặt (H_f = 2I_2 ≻ 0) và các ràng buộc affine', points: 0.5, moduleId: 'm5-opt' },
+          { id: 'm3-q4-r2', label: 'Đưa về dạng chuẩn g_i ≤ 0, lập hàm Lagrange và đủ 4 nhóm KKT', points: 0.75, moduleId: 'm5-opt' },
+          { id: 'm3-q4-r3', label: 'Loại trường hợp α_1=0 (vi phạm x_1+x_2≤3) và tìm đúng α_1=2, x*=(2,1), min f=2', points: 1.25, moduleId: 'm5-opt' },
+        ],
+        examSolution: [
+          'Chuẩn hóa: $g_1 = x_1+x_2-3 \\le 0,\\; g_2 = -x_1 \\le 0,\\; g_3 = -x_2 \\le 0$ (các ràng buộc affine). $H_f = 2I_2 \\succ 0 \\implies f$ lồi chặt.',
+          '$L(x, \\alpha) = (x_1-3)^2 + (x_2-2)^2 + \\alpha_1(x_1+x_2-3) - \\alpha_2 x_1 - \\alpha_3 x_2$.',
+          'Điều kiện dừng: $2(x_1-3) + \\alpha_1 - \\alpha_2 = 0$, $2(x_2-2) + \\alpha_1 - \\alpha_3 = 0$; kèm bù độ lệch $\\alpha_i g_i = 0$ và $\\alpha_i \\ge 0,\\; g_i \\le 0$.',
+          '• Nếu $\\alpha_1 = 0, \\alpha_2 = \\alpha_3 = 0 \\implies x=(3,2)$, vi phạm $3+2-3 = 2 > 0$ (loại).\n• Xét $\\alpha_1 > 0, \\alpha_2 = \\alpha_3 = 0$: có $x_1+x_2=3$ và $2(x_1-3)=2(x_2-2) \\implies x_1-x_2=1 \\implies x^* = (2,1) \\ge 0,\\; \\alpha_1 = 2 > 0$ (thỏa toàn bộ KKT!).',
+          'Vậy nghiệm tối ưu duy nhất là $x^* = (2, 1)$ với $\\min f = (-1)^2 + (-1)^2 = 2$.',
+        ],
+        beginnerSolution: [
+          'Mẹo hình học cực dễ hiểu: hàm $f(x_1, x_2)$ chính là bình phương khoảng cách từ điểm $(x_1, x_2)$ đến điểm $A(3, 2)$. Vì $A(3,2)$ nằm ngoài tam giác $x_1+x_2 \\le 3$, điểm gần $A$ nhất chắc chắn nằm trên cạnh $x_1+x_2 = 3$, tức là hình chiếu vuông góc $(2, 1)$!',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'mock-4',
+    title: 'Đề thi thử số 4 — Tổng ôn nước rút & Bẫy thực chiến',
+    subtitle: 'Bộ đề chuẩn 90 phút mô phỏng phòng thi UIT: Đổi thứ tự + Tọa độ trụ + PTVP Cauchy/Tổng quát + 2 bước Armijo & KKT đẳng thức.',
+    durationMinutes: 90,
+    totalPoints: 10,
+    questions: [
+      {
+        id: 'm4-q1',
+        numberLabel: 'Câu 1',
+        title: 'Đổi thứ tự lấy tích phân & Tính trên miền tam giác',
+        points: 2.5,
+        moduleId: 'm2-double',
+        statement:
+          'a) (1.25đ) Đổi thứ tự lấy tích phân $I = \\int_0^1 dy \\int_y^{\\sqrt{y}} f(x;y)\\,dx$ và tính giá trị khi $f(x;y) \\equiv 1$.\nb) (1.25đ) Tính $J = \\iint_R (x + 2y)\\,dx\\,dy$ với $R$ là tam giác có các đỉnh $O(0,0),\\; A(2,0),\\; B(0,2)$.',
+        checkpoints: [
+          {
+            id: 'm4-q1-cp1',
+            label: 'Ý a: Khi $f \\equiv 1$, giá trị $I$ (diện tích miền) là?',
+            placeholder: 'vd: 1/6',
+            expectedValue: 1 / 6,
+            expectedDisplay: '$\\frac{1}{6}$',
+            hint: 'Sau khi đổi thứ tự: $0 \\le x \\le 1,\\; x^2 \\le y \\le x$.',
+          },
+          {
+            id: 'm4-q1-cp2',
+            label: 'Ý b: Giá trị tích phân $J$ là?',
+            placeholder: 'vd: 4',
+            expectedValue: 4,
+            expectedDisplay: '$4$',
+            hint: 'Tam giác giới hạn bởi $0 \\le x \\le 2,\\; 0 \\le y \\le 2-x$.',
+          },
+        ],
+        rubric: [
+          { id: 'm4-q1-r1', label: '1a. Phác thảo miền giữa y=x và y=x², đổi đúng thành ∫_0^1 dx ∫_{x²}^x f(x;y)dy', points: 0.75, moduleId: 'm2-double' },
+          { id: 'm4-q1-r2', label: '1a. Tính đúng khi f≡1 ra 1/6', points: 0.5, moduleId: 'm2-double' },
+          { id: 'm4-q1-r3', label: '1b. Lập đúng tích phân lặp 0≤x≤2, 0≤y≤2-x', points: 0.5, moduleId: 'm2-double' },
+          { id: 'm4-q1-r4', label: '1b. Tính đúng J = 4', points: 0.75, moduleId: 'm2-double' },
+        ],
+        examSolution: [
+          'a) Miền $R$: $0 \\le y \\le 1,\\; y \\le x \\le \\sqrt{y}$ là phần nằm giữa đường thẳng $y=x$ và parabol $y=x^2$. Chiếu lên $Ox$: $0 \\le x \\le 1,\\; x^2 \\le y \\le x$.',
+          '$$I = \\int_0^1 dx \\int_{x^2}^x f(x;y)\\,dy. \\quad \\text{Khi } f \\equiv 1: I = \\int_0^1 (x - x^2)\\,dx = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6}.$$',
+          'b) Cạnh $AB$: $y = 2 - x$, suy ra $R = \\{(x,y): 0 \\le x \\le 2,\\; 0 \\le y \\le 2-x\\}$.',
+          '$$J = \\int_0^2 dx \\int_0^{2-x} (x + 2y)\\,dy = \\int_0^2 \\left[xy + y^2\\right]_0^{2-x}\\,dx = \\int_0^2 (2-x)(x + 2 - x)\\,dx = 2\\int_0^2 (2-x)\\,dx = 4.$$',
+        ],
+        beginnerSolution: [
+          '**Ý a:** Nhớ cẩn thận trên đoạn $[0,1]$ thì $\\sqrt{y} \\ge y$ và $x \\ge x^2$, nên khi đổi sang $Ox$ cận dưới là $x^2$ và cận trên là $x$ (tránh viết ngược!).',
+          '**Ý b:** Mẹo tính nhanh: đặt nhân tử chung $(2-x)$ sau khi thay cận $y = 2-x$ vào $xy+y^2 = y(x+y)$ thành $(2-x)\\cdot 2$, đỡ phải khai triển bình phương.',
+        ],
+      },
+      {
+        id: 'm4-q2',
+        numberLabel: 'Câu 2',
+        title: 'Tích phân bội ba trên khối trụ đứng',
+        points: 2.0,
+        moduleId: 'm3-triple',
+        statement:
+          'Tính tích phân $K = \\iiint_V (x^2 + y^2)\\,dx\\,dy\\,dz$ với $V = \\{(x,y,z): x^2 + y^2 \\le 4,\\; 0 \\le z \\le 3\\}$.',
+        checkpoints: [
+          {
+            id: 'm4-q2-cp1',
+            label: 'Giá trị của $K$ là?',
+            placeholder: 'vd: 24*pi',
+            expectedValue: 24 * Math.PI,
+            expectedDisplay: '$24\\pi$',
+            hint: 'Trong tọa độ trụ, $(x^2+y^2)\\cdot r = r^3$.',
+          },
+        ],
+        rubric: [
+          { id: 'm4-q2-r1', label: 'Đổi sang tọa độ trụ đúng cận 0≤φ≤2π, 0≤r≤2, 0≤z≤3 và Jacobian r', points: 1.0, moduleId: 'm3-triple' },
+          { id: 'm4-q2-r2', label: 'Tính đúng nguyên hàm r⁴/4 và kết quả K = 24π', points: 1.0, moduleId: 'm3-triple' },
+        ],
+        examSolution: [
+          'Đặt $x = r\\cos\\phi,\\; y = r\\sin\\phi,\\; z = z$ ($|J|=r$). Miền $V$: $0 \\le \\phi \\le 2\\pi,\\; 0 \\le r \\le 2,\\; 0 \\le z \\le 3$.',
+          '$$K = \\int_0^{2\\pi} d\\phi \\int_0^3 dz \\int_0^2 r^3\\,dr = 2\\pi \\cdot 3 \\cdot \\left.\\frac{r^4}{4}\\right|_0^2 = 6\\pi \\cdot 4 = 24\\pi.$$',
+        ],
+        beginnerSolution: [
+          'Đây là câu gỡ điểm nhanh (~3 phút): vì miền trụ có cận $r, \\phi, z$ là hằng số hết nên tách thẳng thành tích 3 tích phân 1 biến độc lập!',
+        ],
+      },
+      {
+        id: 'm4-q3',
+        numberLabel: 'Câu 3',
+        title: 'PTVP Tuyến tính Cauchy & Cấp 2 vế phải tổng hợp',
+        points: 2.5,
+        moduleId: 'm4-ode',
+        statement:
+          'Giải các phương trình vi phân sau:\na) (1.25đ) $y\' + 2y = 4e^{-2x}$, với điều kiện đầu $y(0) = 3$.\nb) (1.25đ) $y\'\' - y\' - 2y = 6e^{2x} - 4x$.',
+        checkpoints: [
+          {
+            id: 'm4-q3-cp1',
+            label: 'Ý a: Giá trị nghiệm tại $x = 1$ ($y(1)$) là?',
+            placeholder: 'vd: 7*e^(-2)',
+            expectedValue: 7 * Math.exp(-2),
+            expectedDisplay: '$7e^{-2}$',
+            hint: 'Tìm được $y(x) = (4x + 3)e^{-2x}$.',
+          },
+          {
+            id: 'm4-q3-cp2',
+            label: 'Ý b: Hệ số $A$ của số hạng $Axe^{2x}$ trong nghiệm riêng là?',
+            placeholder: 'vd: 2',
+            expectedValue: 2,
+            expectedDisplay: '$2$',
+            hint: 'Áp dụng nguyên lý chồng chất nghiệm cho $6e^{2x}$ (nghiệm đơn $k=2$) và $-4x$.',
+          },
+        ],
+        rubric: [
+          { id: 'm4-q3-r1', label: '3a. Giải đúng nghiệm tổng quát y = (4x + C)e^{-2x} và tìm C=3', points: 1.25, moduleId: 'm4-ode' },
+          { id: 'm4-q3-r2', label: '3b. Giải PT đặc trưng k=-1, k=2 → Y_1 = C_1 e^{-x} + C_2 e^{2x}', points: 0.5, moduleId: 'm4-ode' },
+          { id: 'm4-q3-r3', label: '3b. Tách chồng chất nghiệm Y_2 = Axe^{2x} + Cx + D, giải đúng A=2, C=2, D=-1', points: 0.75, moduleId: 'm4-ode' },
+        ],
+        examSolution: [
+          'a) Tuyến tính cấp 1 với $p(x)=2 \\implies P(x)=2x$, $Q(x) = \\int 4e^{-2x}e^{2x}\\,dx = 4x$.',
+          'Suy ra $y = (4x + C)e^{-2x}$. Từ $y(0) = 3 \\implies C = 3 \\implies y = (4x + 3)e^{-2x}$.',
+          'b) PT đặc trưng $k^2 - k - 2 = 0 \\iff k = -1,\\; k = 2 \\implies Y_1 = C_1 e^{-x} + C_2 e^{2x}$.',
+          'Áp dụng nguyên lý chồng chất: đặt $Y_{2a} = Axe^{2x}$ (do $2$ là nghiệm đơn) và $Y_{2b} = Cx + D$.',
+          'Thay $Y_{2a}$ vào vế trái được $3Ae^{2x} = 6e^{2x} \\implies A = 2$. Thay $Y_{2b}$ được $-2Cx + (-C-2D) = -4x \\implies C = 2,\\; D = -1$.',
+          'Vậy $y = C_1 e^{-x} + C_2 e^{2x} + 2xe^{2x} + 2x - 1$.',
+        ],
+        beginnerSolution: [
+          'Khi vế phải là tổng hai loại hàm khác nhau ($6e^{2x}$ và $-4x$), bạn tách thành 2 bài toán nhỏ để tìm $Y_{2a}$ và $Y_{2b}$ riêng rồi cộng lại — vừa đỡ rối vừa không bao giờ nhầm hệ số!',
+        ],
+      },
+      {
+        id: 'm4-q4',
+        numberLabel: 'Câu 4',
+        title: '2 bước Gradient Descent Armijo & KKT đẳng thức',
+        points: 3.0,
+        moduleId: 'm5-opt',
+        statement:
+          'a) (1.5đ) Cho $f(x_1, x_2) = x_1^2 + 2x_2^2$. Thực hiện **2 bước** ($x_1, x_2$) thuật toán Gradient Descent Backtracking Line Search xuất phát từ $x_0 = (2, 1)$ với $\\rho = 0.5,\\; c = 0.25$ (mỗi bước bắt đầu thử từ $t = 1$).\nb) (1.5đ) Tìm cực tiểu bài toán tối ưu có ràng buộc đẳng thức:\n$$\\min f(x_1, x_2) = x_1^2 + 2x_2^2 \\quad \\text{với điều kiện: } x_1 + 2x_2 = 6.$$',
+        checkpoints: [
+          {
+            id: 'm4-q4-cp1',
+            label: 'Ý a: Kích thước bước $t_1$ được chấp nhận ở **bước thứ 2** (từ $x_1 \\to x_2$) là?',
+            placeholder: 'vd: 0.25',
+            expectedValue: 0.25,
+            expectedDisplay: '$0.25$',
+            hint: 'Ở bước 1 được $t_0=0.5, x_1=(0,-1)$. Ở bước 2 thử $t=1$, $t=0.5$ đều không thỏa điều kiện Armijo.',
+          },
+          {
+            id: 'm4-q4-cp2',
+            label: 'Ý b: Giá trị cực tiểu $\\min f$ là?',
+            placeholder: 'vd: 12',
+            expectedValue: 12,
+            expectedDisplay: '$12$',
+            hint: 'Giải hệ Lagrange tìm $\\beta = -4$ và $x^* = (2, 2)$.',
+          },
+        ],
+        rubric: [
+          { id: 'm4-q4-r1', label: '4a. Bước 1: f(x_0)=6, g_0=(4,4), thử t=1 (loại), t=0.5 (thỏa dấu =) → x_1=(0,-1)', points: 0.75, moduleId: 'm5-opt' },
+          { id: 'm4-q4-r2', label: '4a. Bước 2: f(x_1)=2, g_1=(0,-4), thử t=1 (loại), t=0.5 (loại), t=0.25 (thỏa) → x_2=(0,0)', points: 0.75, moduleId: 'm5-opt' },
+          { id: 'm4-q4-r3', label: '4b. Chứng minh H_f = diag(2,4) ≻ 0 & lập L(x, β) đúng', points: 0.5, moduleId: 'm5-opt' },
+          { id: 'm4-q4-r4', label: '4b. Giải đúng β = -4, x* = (2, 2) và min f = 12', points: 1.0, moduleId: 'm5-opt' },
+        ],
+        examSolution: [
+          'a) $\\nabla f(x_1, x_2) = (2x_1, 4x_2)$.',
+          '• **Bước 1** tại $x_0 = (2,1)$: $f(x_0) = 6$, $g_0 = (4,4)$, $\\|g_0\\|^2 = 32$.\n  - Thử $t=1$: $f(-2,-3) = 22 > 6 - 0.25(1)(32) = -2$ (loại).\n  - Thử $t=0.5$: $f(0,-1) = 2 \\le 6 - 0.25(0.5)(32) = 2$ (thỏa dấu $=$!). Chốt $t_0 = 0.5$, $x_1 = (0, -1)$.',
+          '• **Bước 2** tại $x_1 = (0,-1)$: $f(x_1) = 2$, $g_1 = (0,-4)$, $\\|g_1\\|^2 = 16$.\n  - Thử $t=1$: $f(0,3) = 18 > 2 - 4 = -2$ (loại).\n  - Thử $t=0.5$: $f(0,1) = 2 > 2 - 2 = 0$ (loại).\n  - Thử $t=0.25$: $f(0,0) = 0 \\le 2 - 0.25(0.25)(16) = 1$ (thỏa!). Chốt $t_1 = 0.25$, $x_2 = (0, 0)$.',
+          'b) $H_f = \\operatorname{diag}(2, 4) \\succ 0$ và ràng buộc $x_1+2x_2-6=0$ là affine. $L(x,\\beta) = x_1^2 + 2x_2^2 + \\beta(x_1 + 2x_2 - 6)$.',
+          'Giải $\\nabla_x L = 0$: $2x_1 + \\beta = 0,\\; 4x_2 + 2\\beta = 0 \\implies x_1 = x_2 = -\\frac{\\beta}{2}$. Thay vào $x_1+2x_2=6$ được $\\beta = -4 \\implies x^* = (2,2),\\; \\min f = 12$.',
+        ],
+        beginnerSolution: [
+          '**Ý a:** Chú ý dấu `<=` trong điều kiện Armijo! Ở bước 1 khi $t = 0.5$, hai vế bằng đúng $2$ vẫn được chấp nhận ngay (không giảm tiếp xuống $0.25$). Còn ở bước 2, $t=0.5$ cho $2 \\le 0$ là sai nên phải giảm xuống $0.25$.',
         ],
       },
     ],

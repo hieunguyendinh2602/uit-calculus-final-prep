@@ -57,6 +57,16 @@ export interface DirectionCheck {
   }[];
 }
 
+export interface StepCheckpoint {
+  id: string;
+  label: string;
+  placeholder?: string;
+  expectedValue: number;
+  expectedDisplay: string;
+  tolerance?: number;
+  hint?: string;
+}
+
 export interface Exercise {
   id: string;
   moduleId: string;
@@ -65,6 +75,7 @@ export interface Exercise {
   sourceLabel: string;
   statement: string;
   directionCheck?: DirectionCheck;
+  checkpoints?: StepCheckpoint[];
   hints: string[];
   examSolution: string[];
   beginnerSolution: string[];
@@ -158,6 +169,7 @@ export interface MockExamQuestion {
   points: number;
   moduleId: string;
   statement: string;
+  checkpoints?: StepCheckpoint[];
   rubric: MockRubricItem[];
   examSolution: string[];
   beginnerSolution: string[];

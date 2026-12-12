@@ -46,16 +46,21 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const totalChecklist = useMemo(
-    () => ROADMAP_DAYS.reduce((acc, d) => acc + d.checklist.length, 0),
+  const roadmapIdSet = useMemo(
+    () => new Set(ROADMAP_DAYS.flatMap((d) => d.checklist.map((c) => c.id))),
     [],
+  );
+  const totalChecklist = roadmapIdSet.size;
+  const roadmapCompletedCount = useMemo(
+    () => state.completedChecklistIds.filter((id) => roadmapIdSet.has(id)).length,
+    [state.completedChecklistIds, roadmapIdSet],
   );
   const totalExercises = useMemo(
     () => STUDY_MODULES.reduce((acc, m) => acc + m.exercises.length, 0),
     [],
   );
   const overallPercent = totalChecklist
-    ? Math.round((stats.completedChecklistCount / totalChecklist) * 100)
+    ? Math.round((roadmapCompletedCount / totalChecklist) * 100)
     : 0;
 
   const handleNavigateModule = useCallback(
@@ -153,6 +158,7 @@ export function App() {
             <ExamAndSheetView
               progress={state}
               onSaveAttempt={saveExamAttempt}
+              onToggleChecklist={toggleChecklistItem}
               onNavigateModule={(id) => handleNavigateModule(id)}
             />
           )}

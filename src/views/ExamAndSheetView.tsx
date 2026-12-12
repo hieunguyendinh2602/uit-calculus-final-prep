@@ -1,10 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  AlertTriangle,
+  ArrowRight,
   Calculator,
   CheckCircle2,
   ClipboardCheck,
   Clock,
   FileText,
+  Flame,
   Pause,
   Play,
   Printer,
@@ -13,13 +16,16 @@ import {
 } from 'lucide-react';
 import { MOCK_EXAMS } from '../data/mockExams';
 import { CHEAT_SHEET_BLOCKS, EXAM_90MIN_STRATEGY } from '../data/cheatSheet';
+import { SPRINT_24H_PHASES, TOP_10_EXAM_TRAPS } from '../data/sprint24h';
 import { STUDY_MODULES } from '../data/modules';
 import type { MockExamAttempt, StudyProgressState } from '../types/study';
 import { MathBlock, MathText } from '../components/MathText';
+import { StepCheckpointBox } from '../components/StepCheckpointBox';
 
 interface ExamAndSheetViewProps {
   progress: StudyProgressState;
   onSaveAttempt: (attempt: MockExamAttempt) => void;
+  onToggleChecklist: (id: string) => void;
   onNavigateModule: (moduleId: string) => void;
 }
 
@@ -32,9 +38,10 @@ function formatTimer(sec: number): string {
 export const ExamAndSheetView: React.FC<ExamAndSheetViewProps> = ({
   progress,
   onSaveAttempt,
+  onToggleChecklist,
   onNavigateModule,
 }) => {
-  const [subTab, setSubTab] = useState<'exam' | 'cheatsheet'>('exam');
+  const [subTab, setSubTab] = useState<'exam' | 'sprint24h' | 'cheatsheet'>('exam');
   const [examId, setExamId] = useState<string>(MOCK_EXAMS[0].id);
 
   const exam = useMemo(
@@ -119,6 +126,61 @@ export const ExamAndSheetView: React.FC<ExamAndSheetViewProps> = ({
     };
   }, [exam, checkedIds]);
 
+  const weaknessAnalytics = useMemo(() => {
+    const attemptList = Object.values(progress.examAttempts);
+    const examByMod: Record<string, { earned: number; total: number }> = {};
+
+    for (const att of attemptList) {
+      const targetExam = MOCK_EXAMS.find((e) => e.id === att.examId);
+      if (!targetExam) continue;
+      for (const q of targetExam.questions) {
+        for (const r of q.rubric) {
+          if (!examByMod[r.moduleId]) examByMod[r.moduleId] = { earned: 0, total: 0 };
+          examByMod[r.moduleId].total += r.points;
+          if (att.checkedRubricIds.includes(r.id)) {
+            examByMod[r.moduleId].earned += r.points;
+          }
+        }
+      }
+    }
+
+    const moduleRows = STUDY_MODULES.map((mod) => {
+      const totalEx = mod.exercises.length;
+      const masteredEx = mod.exercises.filter(
+        (ex) => progress.exerciseStatus[ex.id] === 'mastered',
+      ).length;
+      const examStat = examByMod[mod.id];
+      const examRatio = examStat && examStat.total > 0 ? examStat.earned / examStat.total : null;
+      const exRatio = totalEx > 0 ? masteredEx / totalEx : 1;
+      const priorityScore = examRatio !== null ? examRatio * 0.65 + exRatio * 0.35 : exRatio;
+
+      return {
+        moduleId: mod.id,
+        code: mod.code,
+        title: mod.title,
+        examWeight: mod.examWeight,
+        masteredEx,
+        totalEx,
+        examEarned: examStat ? Number(examStat.earned.toFixed(2)) : null,
+        examTotal: examStat ? Number(examStat.total.toFixed(2)) : null,
+        examRatio,
+        priorityScore,
+      };
+    }).sort((a, b) => a.priorityScore - b.priorityScore);
+
+    const sprintItems = SPRINT_24H_PHASES.flatMap((p) => p.items);
+    const sprintDone = sprintItems.filter((it) =>
+      progress.completedChecklistIds.includes(it.id),
+    ).length;
+
+    return {
+      attemptedCount: attemptList.length,
+      moduleRows,
+      sprintDone,
+      sprintTotal: sprintItems.length,
+    };
+  }, [progress.examAttempts, progress.exerciseStatus, progress.completedChecklistIds]);
+
   const handleSaveScore = () => {
     onSaveAttempt({
       examId: exam.id,
@@ -145,7 +207,19 @@ export const ExamAndSheetView: React.FC<ExamAndSheetViewProps> = ({
             }`}
           >
             <ClipboardCheck className="h-4 w-4" />
-            Thi thử 90 phút &amp; Tự chấm barem
+            Thi thử 90 phút ({MOCK_EXAMS.length} đề)
+          </button>
+          <button
+            type="button"
+            onClick={() => setSubTab('sprint24h')}
+            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs sm:text-sm font-medium ${
+              subTab === 'sprint24h'
+                ? 'bg-[var(--amber)] text-white'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+            }`}
+          >
+            <Flame className="h-4 w-4" />
+            Ôn cấp tốc 24h &amp; Điểm yếu
           </button>
           <button
             type="button"
@@ -282,6 +356,10 @@ export const ExamAndSheetView: React.FC<ExamAndSheetViewProps> = ({
                   <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 text-sm sm:text-[15px]">
                     <MathText text={q.statement} />
                   </div>
+
+                  {q.checkpoints && q.checkpoints.length > 0 && (
+                    <StepCheckpointBox key={q.id} checkpoints={q.checkpoints} />
+                  )}
 
                   {/* Rubric Checklist */}
                   <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
@@ -436,6 +514,202 @@ export const ExamAndSheetView: React.FC<ExamAndSheetViewProps> = ({
                 </div>
               </div>
             )}
+          </section>
+        </div>
+      ) : subTab === 'sprint24h' ? (
+        <div className="space-y-6">
+          <header className="rounded-xl border border-[var(--amber)] bg-[var(--bg-elevated)] p-5 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h1 className="text-xl sm:text-2xl font-bold text-[var(--ink-primary)]">
+                Chế độ Ôn cấp tốc 24h &amp; Phân tích điểm yếu
+              </h1>
+              <span className="rounded-full bg-[var(--amber-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--amber)]">
+                {weaknessAnalytics.sprintDone}/{weaknessAnalytics.sprintTotal} mục hoàn thành
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-[var(--ink-secondary)]">
+              Tổng hợp trực tiếp từ các lần lưu điểm thi thử và mức độ thành thạo bài tập để chỉ ra đúng chương cần vá trước giờ vào phòng thi.
+            </p>
+          </header>
+
+          {/* Module Weakness Diagnostics */}
+          <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 sm:p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm sm:text-base font-bold text-[var(--ink-primary)]">
+                Bảng phân tích điểm yếu theo chuyên đề
+              </h2>
+              <span className="text-xs text-[var(--ink-muted)]">
+                Đã chấm {weaknessAnalytics.attemptedCount}/{MOCK_EXAMS.length} đề thi thử
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {weaknessAnalytics.moduleRows.map((row) => {
+                const isWeak =
+                  (row.examRatio !== null && row.examRatio < 0.7) ||
+                  row.masteredEx < Math.ceil(row.totalEx * 0.5);
+                return (
+                  <div
+                    key={row.moduleId}
+                    className={`rounded-lg border p-3 flex flex-col justify-between gap-2 ${
+                      isWeak
+                        ? 'border-[var(--amber)] bg-[var(--amber-soft)]/50'
+                        : 'border-[var(--border-hairline)] bg-[var(--bg-surface)]'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="text-xs font-mono text-[var(--ink-muted)]">
+                          {row.code} · {row.examWeight}
+                        </div>
+                        <div className="text-sm font-semibold text-[var(--ink-primary)]">
+                          {row.title}
+                        </div>
+                      </div>
+                      <span
+                        className={`rounded px-2 py-0.5 text-[11px] font-semibold shrink-0 ${
+                          isWeak
+                            ? 'bg-[var(--rose-soft)] text-[var(--rose)]'
+                            : 'bg-[var(--emerald-soft)] text-[var(--emerald)]'
+                        }`}
+                      >
+                        {isWeak ? 'Ưu tiên vá' : 'Khá ổn'}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-secondary)]">
+                      <div className="space-x-3 font-mono">
+                        <span>
+                          Bài tập: {row.masteredEx}/{row.totalEx}
+                        </span>
+                        <span>
+                          Đề thử:{' '}
+                          {row.examEarned !== null && row.examTotal !== null
+                            ? `${row.examEarned}/${row.examTotal}đ`
+                            : 'Chưa chấm'}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onNavigateModule(row.moduleId)}
+                        className="inline-flex items-center gap-1 font-medium text-[var(--accent)] hover:underline"
+                      >
+                        Ôn ngay <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* 24h Sprint Phases */}
+          <section className="space-y-4">
+            {SPRINT_24H_PHASES.map((phase) => (
+              <div
+                key={phase.id}
+                className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 sm:p-5 space-y-3"
+              >
+                <div>
+                  <span className="inline-block rounded bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent)]">
+                    {phase.windowLabel}
+                  </span>
+                  <h2 className="mt-1 text-base font-bold text-[var(--ink-primary)]">
+                    {phase.title}
+                  </h2>
+                  <p className="text-xs text-[var(--ink-secondary)]">{phase.goal}</p>
+                </div>
+
+                <div className="space-y-2">
+                  {phase.items.map((it) => {
+                    const checked = progress.completedChecklistIds.includes(it.id);
+                    return (
+                      <div
+                        key={it.id}
+                        className={`flex flex-wrap items-start justify-between gap-2 rounded-lg border p-3 transition-colors ${
+                          checked
+                            ? 'border-[var(--emerald)] bg-[var(--emerald-soft)]/50'
+                            : 'border-[var(--border-hairline)] bg-[var(--bg-surface)]'
+                        }`}
+                      >
+                        <label className="flex flex-1 cursor-pointer items-start gap-2.5">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => onToggleChecklist(it.id)}
+                            className="mt-1 h-4 w-4 accent-[var(--emerald)]"
+                          />
+                          <div className="space-y-0.5">
+                            <div
+                              className={`text-xs sm:text-sm font-medium ${
+                                checked
+                                  ? 'line-through text-[var(--ink-muted)]'
+                                  : 'text-[var(--ink-primary)]'
+                              }`}
+                            >
+                              <MathText text={it.label} />
+                            </div>
+                            <div className="text-xs text-[var(--ink-secondary)]">
+                              <MathText text={it.detail} />
+                            </div>
+                          </div>
+                        </label>
+                        {it.targetModuleId && (
+                          <button
+                            type="button"
+                            onClick={() => onNavigateModule(it.targetModuleId!)}
+                            className="shrink-0 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--accent)] hover:border-[var(--accent)]"
+                          >
+                            Mở bài
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </section>
+
+          {/* Top 10 Exam Traps */}
+          <section className="rounded-xl border border-[var(--rose)] bg-[var(--bg-elevated)] p-4 sm:p-5 space-y-3">
+            <div className="flex items-center gap-2">
+              <AlertTriangle className="h-5 w-5 text-[var(--rose)]" />
+              <h2 className="text-base font-bold text-[var(--ink-primary)]">
+                10 bẫy mất điểm oan nhất trong phòng thi UIT MA006
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {TOP_10_EXAM_TRAPS.map((trap, idx) => (
+                <div
+                  key={trap.id}
+                  className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-semibold text-[var(--rose)]">
+                      Bẫy #{idx + 1} · {trap.moduleTag}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onNavigateModule(trap.moduleId)}
+                      className="text-[11px] font-medium text-[var(--accent)] hover:underline"
+                    >
+                      Xem lại lý thuyết
+                    </button>
+                  </div>
+                  <div className="text-xs sm:text-sm font-semibold text-[var(--ink-primary)]">
+                    <MathText text={trap.title} />
+                  </div>
+                  <div className="text-xs text-[var(--rose)]">
+                    <strong>Hay sai:</strong> <MathText text={trap.wrongPattern} />
+                  </div>
+                  <div className="text-xs text-[var(--emerald)]">
+                    <strong>Làm đúng:</strong> <MathText text={trap.correctPattern} />
+                  </div>
+                </div>
+              ))}
+            </div>
           </section>
         </div>
       ) : (
