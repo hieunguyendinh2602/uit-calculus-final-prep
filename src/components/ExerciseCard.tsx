@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Bookmark,
   Calculator,
   CheckCircle2,
   ChevronDown,
@@ -21,6 +22,8 @@ interface ExerciseCardProps {
   exercise: Exercise;
   status: ExerciseConfidence;
   note: string;
+  bookmarked?: boolean;
+  onToggleBookmark?: () => void;
   onStatusChange: (id: string, status: ExerciseConfidence) => void;
   onNoteChange: (id: string, note: string) => void;
   onOpenVideo: (ref: VideoChapterRef) => void;
@@ -48,6 +51,8 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
   exercise,
   status,
   note,
+  bookmarked = false,
+  onToggleBookmark,
   onStatusChange,
   onNoteChange,
   onOpenVideo,
@@ -66,7 +71,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
   return (
     <article
       id={exercise.id}
-      className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 sm:p-5"
+      className="glass-surface rounded-2xl p-4 sm:p-5"
     >
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -76,6 +81,22 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
               {diff.label}
             </span>
             <span className="text-xs text-[var(--ink-muted)]">{exercise.sourceLabel}</span>
+            {onToggleBookmark && (
+              <button
+                type="button"
+                aria-pressed={bookmarked}
+                aria-label={bookmarked ? `Bỏ lưu ${exercise.title}` : `Lưu bài ${exercise.title}`}
+                onClick={onToggleBookmark}
+                className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold border transition-colors cursor-pointer ${
+                  bookmarked
+                    ? 'bg-[var(--amber-soft)] border-[var(--amber)]/50 text-[var(--amber)]'
+                    : 'border-[var(--border-hairline)] text-[var(--ink-muted)] hover:border-[var(--accent)]'
+                }`}
+              >
+                <Bookmark className={`h-3 w-3 ${bookmarked ? 'fill-current' : ''}`} />
+                {bookmarked ? 'Đã lưu' : 'Lưu'}
+              </button>
+            )}
           </div>
           <h4 className="text-base font-semibold text-[var(--ink-primary)]">
             {exercise.title}

@@ -3,6 +3,7 @@ import type {
   ExerciseConfidence,
   FlashcardMastery,
   MockExamAttempt,
+  StudyBookmark,
   StudyProgressState,
 } from '../types/study';
 
@@ -10,13 +11,14 @@ const STORAGE_KEY = 'uit_ma006_progress_v1';
 
 const DEFAULT_STATE: StudyProgressState = {
   version: 1,
-  theme: 'light',
+  theme: 'dark',
   completedChecklistIds: [],
   exerciseStatus: {},
   exerciseNotes: {},
   solvedErrorSpotIds: [],
   flashcardStatus: {},
   examAttempts: {},
+  bookmarks: [],
 };
 
 function loadInitialState(): StudyProgressState {
@@ -50,6 +52,7 @@ function loadInitialState(): StudyProgressState {
         parsed.examAttempts && typeof parsed.examAttempts === 'object'
           ? parsed.examAttempts
           : {},
+      bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
     };
   } catch {
     return DEFAULT_STATE;
@@ -67,20 +70,22 @@ export function useStudyProgress() {
     }
   }, [state]);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    if (state.theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-  }, [state.theme]);
-
   const toggleTheme = useCallback(() => {
     setState((prev) => ({
       ...prev,
       theme: prev.theme === 'dark' ? 'light' : 'dark',
     }));
+  }, []);
+
+  const toggleBookmark = useCallback((item: StudyBookmark) => {
+    setState((prev) => {
+      const list = prev.bookmarks ?? [];
+      const exists = list.some((b) => b.id === item.id);
+      return {
+        ...prev,
+        bookmarks: exists ? list.filter((b) => b.id !== item.id) : [item, ...list],
+      };
+    });
   }, []);
 
   const toggleChecklistItem = useCallback((id: string) => {
@@ -204,6 +209,7 @@ export function useStudyProgress() {
           parsed.examAttempts && typeof parsed.examAttempts === 'object'
             ? parsed.examAttempts
             : {},
+        bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
       });
       return { ok: true, message: 'Đã khôi phục toàn bộ tiến độ học tập thành công.' };
     } catch {
@@ -248,6 +254,7 @@ export function useStudyProgress() {
     markErrorSpotSolved,
     setFlashcardStatus,
     saveExamAttempt,
+    toggleBookmark,
     exportProgressJson,
     importProgressJson,
     resetProgress,

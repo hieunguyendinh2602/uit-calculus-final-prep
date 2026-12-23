@@ -193,6 +193,15 @@ export interface MockExamAttempt {
   savedAt: string;
 }
 
+export interface StudyBookmark {
+  id: string;
+  kind: 'module' | 'exercise';
+  moduleId: string;
+  exerciseId?: string;
+  title: string;
+  badge: string;
+}
+
 export interface StudyProgressState {
   version: number;
   theme: 'light' | 'dark';
@@ -202,4 +211,5 @@ export interface StudyProgressState {
   solvedErrorSpotIds: string[];
   flashcardStatus: Record<string, FlashcardMastery>;
   examAttempts: Record<string, MockExamAttempt>;
+  bookmarks?: StudyBookmark[];
 }

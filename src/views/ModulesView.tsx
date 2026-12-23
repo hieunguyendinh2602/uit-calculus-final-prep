@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  Bookmark,
   BookOpen,
   ExternalLink,
   Filter,
@@ -10,6 +13,7 @@ import {
 import { STUDY_MODULES } from '../data/modules';
 import type {
   ExerciseConfidence,
+  StudyBookmark,
   StudyProgressState,
   VideoChapterRef,
 } from '../types/study';
@@ -26,6 +30,7 @@ interface ModulesViewProps {
   onExerciseStatusChange: (id: string, status: ExerciseConfidence) => void;
   onExerciseNoteChange: (id: string, note: string) => void;
   onMarkErrorSpotSolved: (id: string) => void;
+  onToggleBookmark: (item: StudyBookmark) => void;
   onOpenVideo: (ref: VideoChapterRef) => void;
 }
 
@@ -37,14 +42,21 @@ export const ModulesView: React.FC<ModulesViewProps> = ({
   onExerciseStatusChange,
   onExerciseNoteChange,
   onMarkErrorSpotSolved,
+  onToggleBookmark,
   onOpenVideo,
 }) => {
   const [exFilter, setExFilter] = useState<'all' | 'weak' | 'mastered'>('all');
 
-  const mod = useMemo(
-    () => STUDY_MODULES.find((m) => m.id === selectedModuleId) ?? STUDY_MODULES[0],
+  const modIndex = useMemo(
+    () => Math.max(0, STUDY_MODULES.findIndex((m) => m.id === selectedModuleId)),
     [selectedModuleId],
   );
+  const mod = STUDY_MODULES[modIndex] ?? STUDY_MODULES[0];
+  const prevMod = modIndex > 0 ? STUDY_MODULES[modIndex - 1] : null;
+  const nextMod = modIndex < STUDY_MODULES.length - 1 ? STUDY_MODULES[modIndex + 1] : null;
+  const bookmarks = progress.bookmarks ?? [];
+  const modBookmarkId = `module:${mod.id}`;
+  const modBookmarked = bookmarks.some((b) => b.id === modBookmarkId);
 
   useEffect(() => {
     if (!scrollToExerciseId) return;
@@ -107,7 +119,7 @@ export const ModulesView: React.FC<ModulesViewProps> = ({
       </div>
 
       {/* Module Header */}
-      <header className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5">
+      <header className="glass-surface rounded-2xl p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1.5 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
@@ -126,6 +138,28 @@ export const ModulesView: React.FC<ModulesViewProps> = ({
             </h1>
             <p className="text-sm text-[var(--ink-secondary)]">{mod.subtitle}</p>
           </div>
+          <button
+            type="button"
+            aria-pressed={modBookmarked}
+            aria-label={modBookmarked ? `Bỏ lưu ${mod.title}` : `Lưu chuyên đề ${mod.title}`}
+            onClick={() =>
+              onToggleBookmark({
+                id: modBookmarkId,
+                kind: 'module',
+                moduleId: mod.id,
+                title: mod.title,
+                badge: mod.code,
+              })
+            }
+            className={`inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+              modBookmarked
+                ? 'bg-[var(--amber-soft)] border-[var(--amber)]/50 text-[var(--amber)]'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent)]'
+            }`}
+          >
+            <Bookmark className={`h-3.5 w-3.5 ${modBookmarked ? 'fill-current' : ''}`} />
+            {modBookmarked ? 'Đã lưu' : 'Lưu chuyên đề'}
+          </button>
         </div>
 
         {/* Source Refs & Video Chips */}
@@ -286,17 +320,31 @@ export const ModulesView: React.FC<ModulesViewProps> = ({
           </div>
         ) : (
           <div className="space-y-4">
-            {filteredExercises.map((ex) => (
-              <ExerciseCard
-                key={ex.id}
-                exercise={ex}
-                status={progress.exerciseStatus[ex.id] ?? 'todo'}
-                note={progress.exerciseNotes[ex.id] ?? ''}
-                onStatusChange={onExerciseStatusChange}
-                onNoteChange={onExerciseNoteChange}
-                onOpenVideo={onOpenVideo}
-              />
-            ))}
+            {filteredExercises.map((ex) => {
+              const exBookmarkId = `exercise:${ex.id}`;
+              return (
+                <ExerciseCard
+                  key={ex.id}
+                  exercise={ex}
+                  status={progress.exerciseStatus[ex.id] ?? 'todo'}
+                  note={progress.exerciseNotes[ex.id] ?? ''}
+                  bookmarked={bookmarks.some((b) => b.id === exBookmarkId)}
+                  onToggleBookmark={() =>
+                    onToggleBookmark({
+                      id: exBookmarkId,
+                      kind: 'exercise',
+                      moduleId: mod.id,
+                      exerciseId: ex.id,
+                      title: ex.title,
+                      badge: `${mod.code} · Bài tập`,
+                    })
+                  }
+                  onStatusChange={onExerciseStatusChange}
+                  onNoteChange={onExerciseNoteChange}
+                  onOpenVideo={onOpenVideo}
+                />
+              );
+            })}
           </div>
         )}
       </section>
@@ -324,6 +372,43 @@ export const ModulesView: React.FC<ModulesViewProps> = ({
           </div>
         </section>
       )}
+      {/* Prev / Next Module Footer */}
+      <div className="no-print flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border-hairline)]">
+        {prevMod ? (
+          <button
+            type="button"
+            onClick={() => {
+              onSelectModule(prevMod.id);
+              setExFilter('all');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-surface text-[var(--ink-primary)] hover:border-[var(--accent)] cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4 accent-text" />
+            <span>
+              Chuyên đề trước: <span className="hidden sm:inline">{prevMod.code}</span>
+            </span>
+          </button>
+        ) : (
+          <span />
+        )}
+        {nextMod && (
+          <button
+            type="button"
+            onClick={() => {
+              onSelectModule(nextMod.id);
+              setExFilter('all');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold accent-bg text-white shadow-sm cursor-pointer"
+          >
+            <span>
+              Chuyên đề tiếp: <span className="hidden sm:inline">{nextMod.code}</span>
+            </span>
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        )}
+      </div>
     </div>
   );
 };
